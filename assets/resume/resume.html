@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daniel Roberts — Résumé</title>
+<meta name="robots" content="noindex">
+<style>
+@page { size: Letter; margin: .5in 0 .45in; }
+@page :first { margin-top: .45in; }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; -webkit-text-size-adjust: 100%; }
+body { margin: 0; font: 400 9.8pt/1.45 "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif; color: #26302d; background: #fff; }
+.sheet { max-width: 8.5in; margin: 0 auto; padding: 0 .6in; }
+@media screen { .sheet { padding: .55in .6in .6in; } }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, p, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+.mono { font-family: "Cascadia Code", Consolas, ui-monospace, monospace; letter-spacing: .05em; text-transform: uppercase; }
+
+/* header */
+.top { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; padding-bottom: 14px; border-bottom: 2px solid #111816; }
+h1 { font-size: 30pt; line-height: 1; letter-spacing: -.04em; font-weight: 800; color: #111816; }
+.role { margin-top: 6px; font-size: 12pt; font-weight: 600; color: #0c8a60; }
+.status { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border: 1px solid #0c8a60; border-radius: 99px; font-size: 7.4pt; color: #0c8a60; white-space: nowrap; }
+.status::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #0c8a60; }
+.contact { display: flex; flex-wrap: wrap; gap: 4px 0; margin-top: 9px; font-size: 8.8pt; color: #4b5753; }
+.contact li + li::before { content: "·"; margin: 0 9px; color: #a8b3af; }
+
+/* sections */
+section { margin-top: 16px; }
+h2 { margin-bottom: 8px; font-size: 8.4pt; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: #0c8a60; }
+h2 { break-after: avoid; }
+.job-top, .lead, .steps, .job li, .sk, .apps li, .edu { break-inside: avoid; }
+
+.lead { font-size: 11.6pt; line-height: 1.4; font-weight: 600; color: #111816; }
+.about { margin-top: 5px; color: #4b5753; }
+.nums { display: flex; margin-top: 10px; border-top: 1px solid #e3e9e7; border-bottom: 1px solid #e3e9e7; }
+.nums li { flex: 1; padding: 7px 0 7px 12px; border-left: 1px solid #e3e9e7; font-size: 8pt; line-height: 1.3; color: #5d6a66; }
+.nums li:first-child { padding-left: 0; border-left: 0; }
+.nums b { display: block; font-size: 15pt; line-height: 1.1; letter-spacing: -.03em; color: #111816; }
+
+.job + .job { margin-top: 13px; }
+.job-top { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 12px; flex-wrap: wrap; }
+.job h3 { font-size: 12.5pt; letter-spacing: -.02em; color: #111816; }
+.job h3 span { font-weight: 500; color: #4b5753; }
+.when { font-size: 7.8pt; color: #5d6a66; white-space: nowrap; }
+.big { margin: 3px 0 5px; font-weight: 600; color: #111816; }
+.steps { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin: 0 0 5px; font-size: 8.4pt; color: #4b5753; }
+.steps li + li::before { content: "→"; margin-right: 6px; color: #0c8a60; }
+.steps b { color: #111816; font-weight: 600; }
+.job ul:not(.steps) li { position: relative; padding: 2px 0 2px 14px; }
+.job ul:not(.steps) li::before { content: ""; position: absolute; left: 1px; top: 9px; width: 5px; height: 5px; border-radius: 50%; background: #0c8a60; }
+.job li b { color: #111816; font-weight: 600; }
+
+.skills { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 26px; }
+.sk h3 { font-size: 10.4pt; letter-spacing: -.01em; color: #111816; }
+.sk p { margin-top: 2px; font-size: 8.8pt; line-height: 1.45; color: #4b5753; }
+
+.apps { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 26px; }
+.apps li { font-size: 8.8pt; color: #4b5753; }
+.apps b { color: #111816; font-weight: 600; }
+
+.edu { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 12px; flex-wrap: wrap; }
+.edu h3 { font-size: 11pt; color: #111816; }
+.edu p { margin-top: 1px; color: #4b5753; }
+
+@media screen and (max-width: 640px) {
+  body { font-size: 10.5pt; }
+  .sheet { padding: 22px 18px 30px; }
+  .top { flex-direction: column-reverse; align-items: flex-start; }
+  h1 { font-size: 26pt; }
+  .nums { flex-wrap: wrap; }
+  .nums li { flex: 1 1 45%; padding-left: 0; border-left: 0; }
+  .skills, .apps { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <header class="top">
+    <div>
+      <h1>Daniel Roberts</h1>
+      <p class="role">Senior Software Engineer · Healthcare, AI &amp; Data Platforms</p>
+      <ul class="contact">
+        <li>Worcester, MA</li>
+        <li><a href="mailto:daniel@robertdigital.me">daniel@robertdigital.me</a></li>
+        <li><a href="tel:05852826978">05852826978</a></li>      </ul>
+    </div>
+    <span class="status mono">Open to work</span>
+  </header>
+
+  <section>
+    <h2>Summary</h2>
+    <p class="lead">Senior Software Engineer with 8+ years of turning messy, high-stakes problems into software people trust, across healthcare, AI-powered virtual care, privacy-first data and aviation.</p>
+    <p class="about">I take products from first idea to production and keep them reliable at scale. I've helped ship eight platforms, from enterprise healthcare analytics used by health plans to white-label AI virtual care for major health systems, and I do my best work partnering closely with founders, product leaders and cross-functional teams.</p>
+    <ul class="nums">
+      <li><b>8+</b>years building production software</li>
+      <li><b>8</b>platforms shipped</li>
+      <li><b>15M</b>patients reached by a platform I helped rebuild</li>
+      <li><b>2,700+</b>flights enabled by Airspace Data</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Experience</h2>
+
+    <article class="job">
+      <div class="job-top">
+        <h3>Foxbox Digital <span>· Senior Software Engineer</span></h3>
+        <span class="when mono">Oct 2023 — Dec 2026 · Remote</span>
+      </div>
+      <p class="big">Took founders' ideas from whiteboard to production for airlines, health systems and healthcare marketers.</p>
+      <ul>
+        <li><b>Airspace Data:</b> Helped take an aviation startup from vision to a production platform for commercial airlines and cargo carriers, shipping 1.0 in December 2023 and 2.0 in April 2024. The platform has enabled 2,700+ flights and saved 2M lbs of CO₂.</li>
+        <li><b>K Health:</b> Helped turn an AI-powered patient app into a configurable, white-label virtual care platform for health systems serving 15M patients, with native iOS and Android apps on shared business logic.</li>
+        <li><b>Freshpaint:</b> Expanded privacy-first mobile analytics across three SDKs and helped ship HIPAA-safe mobile attribution two months ahead of schedule for a platform serving 250+ healthcare organizations.</li>
+        <li>Partnered across product, design and client engineering teams, owning delivery across the full lifecycle: new launches, platform improvements and data-driven solutions to hard business problems.</li>
+      </ul>
+    </article>
+
+    <article class="job">
+      <div class="job-top">
+        <h3>Advalent Corporation <span>· Intern → Software Engineer II</span></h3>
+        <span class="when mono">Jul 2018 — Sep 2023 · Westborough, MA</span>
+      </div>
+      <p class="big">Earned three promotions in five years while helping ship five enterprise healthcare platforms that health plans run on.</p>
+      <ul class="steps">
+        <li><b>Intern</b> 2018</li>
+        <li><b>Associate SE</b> 2018</li>
+        <li><b>Software Engineer</b> 2020</li>
+        <li><b>Software Engineer II</b> 2022</li>
+      </ul>
+      <ul>
+        <li><b>Quality360:</b> Raised data quality, built care-gap reporting and automated quality measurement for a platform certified by NCQA in 2019.</li>
+        <li><b>Risk360 &amp; Network360:</b> Built reliable processing for claims, medical record and clinical data, and core provider-performance analytics across Medicare Advantage, Medicaid and Commercial lines.</li>
+        <li><b>Integration Plus &amp; Engagement Plus:</b> Connected disconnected healthcare systems with validated, automated data flows, and helped deliver a Member 360° service workspace published on the Salesforce AppExchange.</li>
+        <li>Grew from shipping features to owning system design and complex, cross-functional engineering projects.</li>
+      </ul>
+    </article>
+  </section>
+
+  <section>
+    <h2>Core Strengths</h2>
+    <div class="skills">
+      <div class="sk"><h3>Core Software Engineering</h3><p>Full-stack and backend development, software architecture and system design, distributed systems, API design and integration, and scalable enterprise and SaaS platforms.</p></div>
+      <div class="sk"><h3>Data Engineering &amp; Analytics</h3><p>Data architecture, real-time and batch pipelines, data integration and transformation, database design, warehousing and modeling, data quality and business intelligence.</p></div>
+      <div class="sk"><h3>AI &amp; Intelligent Automation</h3><p>AI-powered applications, generative AI integration, AI agents, AI-assisted engineering, intelligent workflow automation, and AI evaluation and reliability.</p></div>
+      <div class="sk"><h3>Cloud &amp; Platform Engineering</h3><p>Cloud-native architecture, platform engineering, DevOps and delivery automation, infrastructure automation, application modernization and high availability.</p></div>
+      <div class="sk"><h3>Software Quality &amp; Reliability</h3><p>Performance optimization, automated testing, site reliability engineering, observability and production monitoring, application security and data privacy.</p></div>
+      <div class="sk"><h3>Technical Leadership</h3><p>End-to-end product development, product architecture and technical strategy, startup MVPs, project ownership, cross-functional collaboration and mentorship.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Platforms Shipped</h2>
+    <ul class="apps">
+      <li><b>Airspace Data</b> — aviation intelligence that opens unused military airspace to airlines</li>
+      <li><b>K Health</b> — white-label AI virtual care for major health systems</li>
+      <li><b>Freshpaint</b> — privacy-first healthcare marketing data and mobile SDKs</li>
+      <li><b>Engagement Plus</b> — Member 360° service on Salesforce Health Cloud</li>
+      <li><b>Quality360</b> — NCQA-certified care quality measurement and reporting</li>
+      <li><b>Risk360</b> — risk assessment across claims, charts and clinical data</li>
+      <li><b>Network360</b> — provider performance analytics for value-based care</li>
+      <li><b>Integration Plus</b> — cloud integration for disconnected healthcare systems</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Education</h2>
+    <div class="edu">
+      <div>
+        <h3>Bachelor of Science, Computer Software Engineering</h3>
+        <p>Rochester Institute of Technology · Rochester, NY</p>
+      </div>
+      <span class="when mono">Sep 2013 — May 2018</span>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>
