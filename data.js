@@ -6,7 +6,7 @@
 window.CONTACT = {
   email: "daniel@robertdigital.me",
   phone: "05852826978",
-  linkedin: "https://www.linkedin.com/in/dani-robert-402267458/",
+  linkedin: "https://www.linkedin.com/in/daniel-roberts-402267458/",
   resume: "assets/resume/Daniel-Roberts-Resume.pdf",
   location: "Worcester, MA",
   formEndpoint: "https://formsubmit.co/ajax/daniel@robertdigital.me",
