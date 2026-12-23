@@ -215,8 +215,8 @@
       : `<span class="ct-main">${body}</span>`;
     const side = !val || !act ? ""
       : act === "copy"
-        ? `<button type="button" class="ct-act" data-copy="${esc(text)}" aria-label="Copy ${label.toLowerCase()}" title="Copy ${label.toLowerCase()}">${svg("i-copy")}${svg("i-check", "ok")}</button>`
-        : `<span class="ct-act" aria-hidden="true">${svg(act)}</span>`;
+        ? `<button type="button" class="ct-act" data-act="copy" data-copy="${esc(text)}" aria-label="Copy ${label.toLowerCase()}" title="Copy ${label.toLowerCase()}">${svg("i-copy")}${svg("i-check", "ok")}</button>`
+        : `<span class="ct-act" data-act="${act.slice(2)}" aria-hidden="true">${svg(act)}</span>`;
     return `<li><div class="ct-card${link ? " is-link" : ""}${val ? "" : " soon"}" style="--hue:${hue}">${main}${side}</div></li>`;
   }).join("");
   list.addEventListener("click", async (e) => {
