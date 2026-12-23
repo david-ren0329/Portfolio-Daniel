@@ -198,19 +198,36 @@
   /* ---------- contact ---------- */
   const bare = (u) => u.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
   const rows = [
-    ["i-mail", "Email", C.email, C.email && `mailto:${C.email}`, C.email, "#7cc8ff"],
-    ["i-phone", "Phone", C.phone, C.phone && `tel:${C.phone.replace(/[^\d+]/g, "")}`, C.phone, "#5cf2b6"],
-    ["i-in", "LinkedIn", C.linkedin, C.linkedin, C.linkedin && bare(C.linkedin), "#8ab8ff"],
-    ["i-doc", "Résumé", C.resume, C.resume, "View & download", "#f2c14e"],
-    ["i-pin", "Based in", C.location, "", C.location, "#ff7a59"],
+    ["i-mail", "Email", C.email, C.email && `mailto:${C.email}`, C.email, "#7cc8ff", "copy"],
+    ["i-phone", "Phone", C.phone, C.phone && `tel:${C.phone.replace(/[^\d+]/g, "")}`, C.phone, "#5cf2b6", "copy"],
+    ["i-in", "LinkedIn", C.linkedin, C.linkedin, C.linkedin && bare(C.linkedin), "#8ab8ff", "i-ext"],
+    ["i-doc", "Résumé", C.resume, C.resume, "View & download", "#f2c14e", "i-eye"],
+    ["i-pin", "Based in", C.location, "", C.location, "#ff7a59", ""],
   ];
-  $("#contact-list").innerHTML = rows.map(([ic, label, val, href, text, hue]) => {
+  const svg = (id, cls = "") => `<svg class="ic ${cls}" aria-hidden="true"><use href="#${id}"/></svg>`;
+  const list = $("#contact-list");
+  list.innerHTML = rows.map(([ic, label, val, href, text, hue, act]) => {
     const ext = href && /^https?:/.test(href);
-    const body = `<span class="ct-ico"><svg class="ic"><use href="#${ic}"/></svg></span><span class="ct-txt"><span class="mono">${label}</span><strong>${val ? esc(text) : "Coming soon"}</strong></span>${href ? `<span class="ct-go" aria-hidden="true">${ext ? "↗" : "→"}</span>` : ""}`;
-    const attrs = `style="--hue:${hue}" class="${val ? "" : "soon"}"`;
-    if (!href) return `<li><div ${attrs}>${body}</div></li>`;
-    return `<li><a ${attrs} href="${esc(href)}"${ext ? ' target="_blank" rel="noopener"' : ""}${label === "Résumé" ? " data-cv" : ""}>${body}</a></li>`;
+    const body = `<span class="ct-ico">${svg(ic)}</span><span class="ct-txt"><span class="mono">${label}</span><strong>${val ? esc(text).replace(/[@/]/g, "$&<wbr>") : "Coming soon"}</strong></span>`;
+    const link = href && val;
+    const main = link
+      ? `<a class="ct-main" href="${esc(href)}" aria-label="${esc(`${label}: ${text}`)}"${ext ? ' target="_blank" rel="noopener"' : ""}${label === "Résumé" ? " data-cv" : ""}>${body}</a>`
+      : `<span class="ct-main">${body}</span>`;
+    const side = !val || !act ? ""
+      : act === "copy"
+        ? `<button type="button" class="ct-act" data-copy="${esc(text)}" aria-label="Copy ${label.toLowerCase()}" title="Copy ${label.toLowerCase()}">${svg("i-copy")}${svg("i-check", "ok")}</button>`
+        : `<span class="ct-act" aria-hidden="true">${svg(act)}</span>`;
+    return `<li><div class="ct-card${link ? " is-link" : ""}${val ? "" : " soon"}" style="--hue:${hue}">${main}${side}</div></li>`;
   }).join("");
+  list.addEventListener("click", async (e) => {
+    const b = e.target.closest("[data-copy]");
+    if (!b) return;
+    try { await navigator.clipboard.writeText(b.dataset.copy); } catch { return; }
+    b.classList.add("done");
+    b.setAttribute("aria-label", "Copied");
+    clearTimeout(b._t);
+    b._t = setTimeout(() => { b.classList.remove("done"); b.setAttribute("aria-label", b.title); }, 1600);
+  });
 
   const form = $("#ct-form");
   const note = $("#ct-note");
